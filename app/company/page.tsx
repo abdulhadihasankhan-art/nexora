@@ -183,7 +183,7 @@ export default function CompanyPage() {
       <h3 className="text-xl font-medium mb-1">Abdul Hadi</h3>
       <p className="text-accent text-sm font-medium mb-4"> Founder & CEO</p>
       <p className="text-muted text-sm leading-relaxed">
-        Abdul Hadi leads Syvorix's product and engineering, building AI automation and software for businesses around the world. Direct access to the people building your product, no account managers in between.
+        Hey everyone, Abdul Hadi here.What started as an idea is slowly turning into something real. I’m building Syvorix with a lot of curiosity, late nights, learning, and an even bigger vision for what’s ahead. Still at the beginning of the journey — but there’s a lot more to build. 🚀
       </p>
     </div>
   </div>
