@@ -5,28 +5,35 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Syvorix brand palette, derived from the logo mark:
+      //   charcoal #151412 (the "Y"), orange #F9672E (the sun), warm cream page.
+      // Surface colours are CSS variables (see globals.css) so any section can
+      // flip to the dark charcoal surface with data-surface="dark" and every
+      // existing utility (bg-bg-secondary, text-muted, border-border...) follows.
       colors: {
-        ink: "#0B0D12",
-        "bg-secondary": "#14171E",
-        panel: "#F7F6F3",
+        ink: "#151412", // brand charcoal (constant)
+        page: "rgb(var(--page) / <alpha-value>)",
+        sunken: "rgb(var(--sunken) / <alpha-value>)",
+        "bg-secondary": "rgb(var(--surface) / <alpha-value>)",
+        text: {
+          primary: "rgb(var(--text-primary) / <alpha-value>)",
+        },
         accent: {
-          DEFAULT: "#E8542A",
-          hover: "#FF6B3D",
-          light: "#D6491F",
+          DEFAULT: "#F9672E", // logo orange
+          hover: "#FF7B45",
+          ink: "rgb(var(--accent-text) / <alpha-value>)", // orange that is legible as text
         },
         border: {
-          DEFAULT: "#232833",
-          light: "#E4E1DA",
+          DEFAULT: "rgb(var(--border-c) / <alpha-value>)",
         },
         muted: {
-          DEFAULT: "#9AA3B2",
-          light: "#4B5563",
+          DEFAULT: "rgb(var(--muted) / <alpha-value>)",
         },
       },
       fontFamily: {
-        display: ["General Sans", "Söhne", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        display: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        body: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
         xs: ["14px", "1.5"],
@@ -49,10 +56,10 @@ const config: Config = {
         pill: "999px",
       },
       boxShadow: {
-        sm: "0 1px 2px rgba(0,0,0,0.15)",
-        md: "0 4px 12px rgba(0,0,0,0.20)",
-        lg: "0 12px 32px rgba(0,0,0,0.28)",
-        "accent-glow": "0 0 24px rgba(232,84,42,0.25)",
+        sm: "0 1px 2px rgba(21,20,18,0.08)",
+        md: "0 6px 18px rgba(21,20,18,0.10)",
+        lg: "0 16px 40px rgba(21,20,18,0.14)",
+        "accent-glow": "0 0 24px rgba(249,103,46,0.30)",
       },
       transitionTimingFunction: {
         "brand-out": "cubic-bezier(0.16, 1, 0.3, 1)",
