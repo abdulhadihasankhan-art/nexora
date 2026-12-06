@@ -172,26 +172,36 @@ export default function CompanyPage() {
       </h2>
     </div>
 
-    <div className="max-w-md mx-auto text-center">
-      {/* The photo is a tall studio portrait with the face in the upper-left
-          third. The wrapper clips it to a circle and the image is enlarged and
-          offset so the face is centred and fills the circle at every size. */}
-      <div className="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-2 border-accent bg-sunken">
-        <img
-          src="/founders/abdul-hadi.jpg"
-          alt="Abdul Hadi, Founder & CEO of Syvorix"
-          width={1086}
-          height={1448}
-          loading="lazy"
-          decoding="async"
-          className="absolute max-w-none w-[215%] h-auto left-[-44%] top-[-24%]"
+    {/* Founder profile: the full, uncropped studio photograph (native
+        aspect ratio, never stretched) beside the introduction. Stacks on
+        mobile/tablet, two columns from lg. */}
+    <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-center">
+      <figure className="relative w-full max-w-[520px] mx-auto lg:mx-0">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-full h-full rounded-lg border-2 border-accent"
         />
+        <div className="relative rounded-lg overflow-hidden border border-border bg-bg-secondary p-2 shadow-lg">
+          <img
+            src="/founders/abdul-hadi.jpg"
+            alt="Abdul Hadi, Founder & CEO of Syvorix, working on a laptop in a studio"
+            width={975}
+            height={1020}
+            loading="lazy"
+            decoding="async"
+            className="block w-full h-auto rounded-md"
+          />
+        </div>
+      </figure>
+
+      <div className="text-center lg:text-left">
+        <h3 className="text-xl lg:text-lg font-semibold mb-1">Abdul Hadi</h3>
+        <p className="text-accent-ink text-sm font-semibold mb-5">Founder &amp; CEO</p>
+        <div className="h-[3px] w-12 bg-accent rounded-pill mb-5 mx-auto lg:mx-0" aria-hidden="true" />
+        <p className="text-muted text-sm leading-relaxed">
+          Hey everyone, Abdul Hadi here.What started as an idea is slowly turning into something real. I’m building Syvorix with a lot of curiosity, late nights, learning, and an even bigger vision for what’s ahead. Still at the beginning of the journey — but there’s a lot more to build. 🚀
+        </p>
       </div>
-      <h3 className="text-xl font-medium mb-1">Abdul Hadi</h3>
-      <p className="text-accent-ink text-sm font-semibold mb-4">Founder &amp; CEO</p>
-      <p className="text-muted text-sm leading-relaxed">
-        Hey everyone, Abdul Hadi here.What started as an idea is slowly turning into something real. I’m building Syvorix with a lot of curiosity, late nights, learning, and an even bigger vision for what’s ahead. Still at the beginning of the journey — but there’s a lot more to build. 🚀
-      </p>
     </div>
   </div>
 </section>

@@ -202,7 +202,7 @@ export function Navbar() {
             className="flex items-center shrink-0 -my-2 lg:my-0 focus-visible-ring"
           >
             <Image
-              src="/logo/syvorix-mark.png"
+              src="/Syvorix-mark.png"
               alt="Syvorix"
               width={1024}
               height={1024}

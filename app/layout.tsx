@@ -59,7 +59,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Syvorix Technologies",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo/syvorix-mark.png`,
+  logo: `${SITE_URL}/Syvorix-mark.png`,
   sameAs: [
     "https://twitter.com/nexoratech",
     "https://linkedin.com/company/nexoratech",
