@@ -29,7 +29,7 @@ export function WhyChoose() {
           <div className="inline-block text-xs font-medium tracking-widest uppercase mb-4 px-3 py-1 rounded-pill border border-border text-muted">
             Why Syvorix
           </div>
-          <h2 className="text-[26px] md:text-2xl font-display font-semibold uppercase tracking-tight md:whitespace-nowrap">
+          <h2 className="text-[26px] md:text-2xl font-display font-semibold uppercase tracking-tight xl:whitespace-nowrap">
             &quot;AI company&quot; isn&apos;t a differentiator. This is.
           </h2>
         </div>
@@ -43,7 +43,7 @@ export function WhyChoose() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
             >
-              <r.icon size={22} className="text-muted mb-4" aria-hidden="true" />
+              <r.icon size={22} className="text-accent-ink mb-4" aria-hidden="true" />
               <h3 className="font-medium text-lg mb-2">{r.title}</h3>
               <p className="text-muted text-sm leading-relaxed">{r.proof}</p>
             </motion.div>

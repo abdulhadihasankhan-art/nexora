@@ -27,7 +27,7 @@ export function StickyMobileCTA() {
 
   return (
     <div
-      className="md:hidden fixed bottom-0 left-0 right-0 z-[80] p-3 bg-ink border-t border-border shadow-[0_-8px_24px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out"
+      className="menu-hide md:hidden fixed bottom-0 left-0 right-0 z-[80] p-3 bg-page/95 backdrop-blur-md border-t border-border shadow-[0_-8px_24px_rgba(21,20,18,0.10)] transition-transform duration-300 ease-out"
       style={{ transform: visible ? "translateY(0)" : "translateY(100%)" }}
     >
       <a

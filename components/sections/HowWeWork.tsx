@@ -24,7 +24,7 @@ const STEPS = [
 
 export function HowWeWork() {
   return (
-    <section className="py-24 px-6 border-t border-border">
+    <section className="py-24 px-6 border-t border-border bg-sunken">
       <div className="max-w-[1280px] mx-auto">
         <div className="max-w-xl mb-16">
           <div className="inline-block text-xs font-medium tracking-widest uppercase mb-4 px-3 py-1 rounded-pill border border-border text-muted">
@@ -46,7 +46,7 @@ export function HowWeWork() {
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-9 h-9 rounded-full bg-bg-secondary border border-border flex items-center justify-center shrink-0">
-                  <step.icon size={16} className="text-muted" aria-hidden="true" />
+                  <step.icon size={16} className="text-accent-ink" aria-hidden="true" />
                 </div>
                 <span className="text-xs text-muted font-mono">0{i + 1}</span>
               </div>

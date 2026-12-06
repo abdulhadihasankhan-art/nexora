@@ -1,9 +1,11 @@
 // app/sitemap.ts
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://nexoratech.example.com";
+  const now = new Date();
   return [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/company`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

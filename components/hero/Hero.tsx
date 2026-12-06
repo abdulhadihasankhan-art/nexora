@@ -41,12 +41,12 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative max-w-[1280px] mx-auto px-6 pt-40 pb-32 md:pt-48 md:pb-40 overflow-hidden">
+    <section className="relative max-w-[1280px] mx-auto px-6 pt-28 pb-24 md:pt-48 md:pb-40 overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 900px 600px at 75% 15%, rgba(232,84,42,0.10), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 80%, rgba(232,84,42,0.05), transparent 60%)",
+            "radial-gradient(ellipse 900px 600px at 75% 15%, rgba(249,103,46,0.16), transparent 60%), radial-gradient(ellipse 700px 500px at 10% 80%, rgba(249,103,46,0.08), transparent 60%)",
         }}
       />
 
@@ -57,8 +57,8 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium tracking-widest uppercase mb-6 px-3 py-1 rounded-pill border border-border text-muted">
-            <Sparkles size={12} aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium tracking-widest uppercase mb-6 px-3 py-1 rounded-pill border border-border bg-bg-secondary text-muted">
+            <Sparkles size={12} aria-hidden="true" className="text-accent-ink" />
             AI Automation, Shipped
           </div>
           <h1 className="text-[28px] md:text-3xl font-display font-semibold leading-[1.15] uppercase tracking-tight mb-5 text-text-primary">
@@ -78,7 +78,7 @@ export function Hero() {
             </a>
             <a
               href="#products"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-pill font-medium border border-border hover:border-accent transition-colors duration-150 focus-visible-ring"
+              className="btn-secondary flex items-center gap-2 focus-visible-ring"
             >
               See what we&apos;ve shipped
             </a>
@@ -121,11 +121,12 @@ export function Hero() {
           <button
             onClick={() => window.dispatchEvent(new Event("open-nexora-ai"))}
             aria-label="Open the real Syvorix AI assistant"
+            data-surface="dark"
             className="w-full text-left rounded-lg border border-border bg-bg-secondary p-5 shadow-lg relative cursor-pointer transition-colors duration-200 hover:border-accent focus-visible-ring"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-accent text-white text-sm font-semibold">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-accent text-ink text-sm font-semibold">
                   <MessageCircle size={14} />
                 </div>
                 <div>
@@ -137,7 +138,7 @@ export function Hero() {
             </div>
 
             <div className="rounded-md border border-border p-4 space-y-3 min-h-[180px]" aria-live="polite">
-              <div className="rounded-md rounded-tr-none p-3 text-sm max-w-[85%] ml-auto bg-accent text-white">
+              <div className="rounded-md rounded-tr-none p-3 text-sm max-w-[85%] ml-auto bg-accent text-ink">
                 Can this handle customer questions on WhatsApp?
               </div>
               <div className="border border-border rounded-md rounded-tl-none p-3 text-sm max-w-[85%] min-h-[44px]">

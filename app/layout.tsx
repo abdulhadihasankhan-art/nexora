@@ -1,13 +1,25 @@
 // app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingAIWidget } from "@/components/ai-widget/FloatingAIWidget";
 import { StickyMobileCTA } from "@/components/ui/StickyMobileCTA";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
-const SITE_URL = "https://nexoratech.example.com"; // replace with real domain
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FAF6EE",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,7 +59,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Syvorix Technologies",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo/nexora-mark.png`,
+  logo: `${SITE_URL}/logo/syvorix-mark.png`,
   sameAs: [
     "https://twitter.com/nexoratech",
     "https://linkedin.com/company/nexoratech",
@@ -56,14 +68,14 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body>
+      <body className="font-body">
         <ThemeProvider>
           <Navbar />
           {children}

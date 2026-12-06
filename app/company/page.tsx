@@ -54,14 +54,14 @@ const FOCUS_AREAS = [
 
 export default function CompanyPage() {
   return (
-    <main className="bg-ink text-text-primary">
+    <main id="main-content" className="bg-page text-text-primary">
       {/* HERO */}
-      <section className="relative max-w-[1280px] mx-auto px-6 pt-40 pb-24 md:pt-48 md:pb-32 text-center overflow-hidden">
+      <section className="relative max-w-[1280px] mx-auto px-6 pt-32 pb-20 md:pt-48 md:pb-32 text-center overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 900px 600px at 50% 0%, rgba(232,84,42,0.10), transparent 60%)",
+              "radial-gradient(ellipse 900px 600px at 50% 0%, rgba(249,103,46,0.16), transparent 60%)",
           }}
         />
         <div className="relative max-w-2xl mx-auto">
@@ -126,8 +126,8 @@ export default function CompanyPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHAT_WE_BUILD.map((item) => (
-              <div key={item.name} className="rounded-lg border border-border bg-bg-secondary p-6 text-center flex flex-col items-center">
-                <item.icon size={22} className="text-muted mb-4" aria-hidden="true" />
+              <div key={item.name} className="rounded-lg border border-border bg-bg-secondary p-6 text-center flex flex-col items-center transition duration-300 hover:border-accent hover:shadow-md">
+                <item.icon size={22} className="text-accent-ink mb-4" aria-hidden="true" />
                 <h3 className="font-medium text-lg mb-2">{item.name}</h3>
                 <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
               </div>
@@ -148,10 +148,10 @@ export default function CompanyPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px border border-border rounded-lg overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-lg overflow-hidden">
             {WHY_CHOOSE.map((item) => (
-              <div key={item.title} className="bg-ink p-6 hover:bg-bg-secondary transition-colors duration-300 text-center flex flex-col items-center">
-                <item.icon size={22} className="text-muted mb-4" aria-hidden="true" />
+              <div key={item.title} className="bg-page p-6 hover:bg-bg-secondary transition-colors duration-300 text-center flex flex-col items-center">
+                <item.icon size={22} className="text-accent-ink mb-4" aria-hidden="true" />
                 <h3 className="font-medium mb-2">{item.title}</h3>
                 <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
               </div>
@@ -173,15 +173,22 @@ export default function CompanyPage() {
     </div>
 
     <div className="max-w-md mx-auto text-center">
-      <div className="relative w-48 h-48 mx-auto mb-6">
+      {/* The photo is a tall studio portrait with the face in the upper-left
+          third. The wrapper clips it to a circle and the image is enlarged and
+          offset so the face is centred and fills the circle at every size. */}
+      <div className="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-2 border-accent bg-sunken">
         <img
           src="/founders/abdul-hadi.jpg"
-          alt="Abdul Hadi,  Founder & CEO of Syvorix"
-          className="w-48 h-48 rounded-full object-cover border-2 border-accent"
+          alt="Abdul Hadi, Founder & CEO of Syvorix"
+          width={1086}
+          height={1448}
+          loading="lazy"
+          decoding="async"
+          className="absolute max-w-none w-[215%] h-auto left-[-44%] top-[-24%]"
         />
       </div>
       <h3 className="text-xl font-medium mb-1">Abdul Hadi</h3>
-      <p className="text-accent text-sm font-medium mb-4"> Founder & CEO</p>
+      <p className="text-accent-ink text-sm font-semibold mb-4">Founder &amp; CEO</p>
       <p className="text-muted text-sm leading-relaxed">
         Hey everyone, Abdul Hadi here.What started as an idea is slowly turning into something real. I’m building Syvorix with a lot of curiosity, late nights, learning, and an even bigger vision for what’s ahead. Still at the beginning of the journey — but there’s a lot more to build. 🚀
       </p>
@@ -192,14 +199,14 @@ export default function CompanyPage() {
       {/* CTA */}
       <section className="py-32 px-6 bg-accent">
         <div className="max-w-[800px] mx-auto text-center">
-          <h2 className="text-[26px] md:text-2xl font-display font-semibold uppercase tracking-tight text-white mb-8">
+          <h2 className="text-[26px] md:text-2xl font-display font-semibold uppercase tracking-tight text-ink mb-8">
             Let&apos;s build something exceptional together.
           </h2>
           <a
             href={CALENDAR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-pill bg-white text-ink font-medium transition-transform duration-300 hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-pill bg-ink text-[#FAF6EE] font-semibold transition duration-300 hover:-translate-y-px hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             {CTA_LABEL} <ArrowRight size={18} aria-hidden="true" />
           </a>

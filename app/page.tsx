@@ -26,7 +26,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
-      <main id="main-content" className="bg-ink text-text-primary">
+      <main id="main-content" className="bg-page text-text-primary">
         <Hero />
         <SocialProof />
         <Services />

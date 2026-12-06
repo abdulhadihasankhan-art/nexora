@@ -1,27 +1,22 @@
 // hooks/useTheme.tsx
 "use client";
 
-import { createContext, useContext, useEffect, ReactNode } from "react";
+import { createContext, useContext, ReactNode } from "react";
 
-// Theme switching has been intentionally disabled per product decision —
-// Syvorix is permanently dark with white text. This provider now only
-// applies the fixed dark attribute once on mount so existing CSS variables
-// (data-theme="dark" in globals.css) keep working without touching every
-// component that reads them.
+// Syvorix uses a single fixed brand theme (cream surfaces, charcoal sections,
+// orange accents). Colours live in CSS variables in app/globals.css, so no
+// runtime theme switching or <html> attribute is needed. The provider and hook
+// are kept so existing imports keep working.
 
 interface ThemeContextValue {
-  resolvedTheme: "dark";
+  resolvedTheme: "brand";
 }
 
-const ThemeContext = createContext<ThemeContextValue>({ resolvedTheme: "dark" });
+const ThemeContext = createContext<ThemeContextValue>({ resolvedTheme: "brand" });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", "dark");
-  }, []);
-
   return (
-    <ThemeContext.Provider value={{ resolvedTheme: "dark" }}>
+    <ThemeContext.Provider value={{ resolvedTheme: "brand" }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -259,11 +259,11 @@ export function FloatingAIWidget() {
           setOpen((v) => !v);
         }}
         aria-label={open ? "Close Syvorix AI" : "Open Syvorix AI"}
-        className="fixed bottom-24 right-6 md:bottom-6 z-[90] w-16 h-16 rounded-full flex items-center justify-center
-                   bg-accent text-white shadow-lg focus-visible-ring"
+        className="menu-hide fixed bottom-24 right-6 md:bottom-6 z-[90] w-16 h-16 rounded-full flex items-center justify-center
+                   bg-accent text-ink shadow-lg focus-visible-ring"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        animate={{ boxShadow: open ? "0 0 0 0 rgba(232,84,42,0)" : "0 0 0 8px rgba(232,84,42,0.12)" }}
+        animate={{ boxShadow: open ? "0 0 0 0 rgba(249,103,46,0)" : "0 0 0 8px rgba(249,103,46,0.20)" }}
         transition={{ duration: 0.3, ease: EASE }}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -290,14 +290,15 @@ export function FloatingAIWidget() {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.25, ease: EASE }}
             className="fixed bottom-[168px] right-6 md:bottom-24 z-[90] w-[calc(100vw-3rem)] max-w-[400px] h-[70vh] max-h-[600px]
-                       rounded-lg border border-border bg-bg-secondary/95 backdrop-blur-xl shadow-lg
+                       rounded-lg border border-border bg-bg-secondary/95 text-text-primary backdrop-blur-xl shadow-lg
                        flex flex-col overflow-hidden"
+            data-surface="dark"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-3">
                 <div className="relative w-9 h-9 rounded-full bg-accent flex items-center justify-center shrink-0">
-                  <Sparkles size={16} className="text-white" />
+                  <Sparkles size={16} className="text-ink" />
                   <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-bg-secondary" />
                 </div>
                 <div>
@@ -318,7 +319,7 @@ export function FloatingAIWidget() {
             {/* Messages */}
             <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
               {messages.length === 0 && (
-                <div className="rounded-md rounded-tl-none bg-ink border border-border p-3 text-sm max-w-[90%]">
+                <div className="rounded-md rounded-tl-none bg-page border border-border p-3 text-sm max-w-[90%]">
                   {introTyped}
                   {!introDone && (
                     <span className="inline-block w-[2px] h-[14px] bg-current ml-0.5 align-middle animate-pulse" />
@@ -331,8 +332,8 @@ export function FloatingAIWidget() {
                   key={i}
                   className={`rounded-md p-3 text-sm max-w-[90%] leading-relaxed whitespace-pre-wrap ${
                     m.role === "user"
-                      ? "rounded-tr-none bg-accent text-white ml-auto"
-                      : "rounded-tl-none bg-ink border border-border"
+                      ? "rounded-tr-none bg-accent text-ink ml-auto"
+                      : "rounded-tl-none bg-page border border-border"
                   }`}
                 >
                   {m.content}
@@ -340,7 +341,7 @@ export function FloatingAIWidget() {
               ))}
 
               {thinking && (
-                <div className="rounded-md rounded-tl-none bg-ink border border-border p-3 max-w-[60%] flex gap-1">
+                <div className="rounded-md rounded-tl-none bg-page border border-border p-3 max-w-[60%] flex gap-1">
                   {[0, 1, 2].map((i) => (
                     <motion.span
                       key={i}
@@ -413,9 +414,9 @@ export function FloatingAIWidget() {
                 aria-label="Voice input"
                 className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors focus-visible-ring"
                 style={{
-                  backgroundColor: listening ? "#E8542A" : "transparent",
+                  backgroundColor: listening ? "#F9672E" : "transparent",
                   border: listening ? "none" : "1px solid var(--border-color)",
-                  color: listening ? "white" : undefined,
+                  color: listening ? "#151412" : undefined,
                 }}
               >
                 <Mic size={16} />
@@ -440,7 +441,7 @@ export function FloatingAIWidget() {
                 }}
                 aria-label="Send message"
                 disabled={!input.trim()}
-                className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shrink-0 disabled:opacity-40 transition-opacity focus-visible-ring"
+                className="w-10 h-10 rounded-full bg-accent text-ink flex items-center justify-center shrink-0 disabled:opacity-40 transition-opacity focus-visible-ring"
               >
                 <Send size={15} />
               </button>

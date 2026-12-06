@@ -1,5 +1,8 @@
 // lib/constants.ts
 
+// Production URL (Netlify). Swap for the custom domain when one is connected.
+export const SITE_URL = "https://syvorix.netlify.app";
+
 export const WHATSAPP_URL = "https://wa.me/919389599735";
 
 export const CTA_LABEL = "Book a Free AI Strategy Call";
@@ -25,6 +28,9 @@ export interface Product {
   initial: string;
   stat: string;
   inDevelopment?: boolean;
+  /** Optional store / product page. When set, the card opens it in a new tab;
+   *  otherwise the card opens the Syvorix AI assistant with a question about it. */
+  href?: string;
 }
 
 export const PRODUCTS: Product[] = [

@@ -24,17 +24,17 @@ export function Services() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px border border-border rounded-lg overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-lg overflow-hidden">
           {SERVICES.map((s, i) => (
             <motion.div
               key={s.name}
-              className="bg-ink p-6 hover:bg-bg-secondary transition-colors duration-300"
+              className="bg-page p-6 hover:bg-bg-secondary transition-colors duration-300"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
-              <s.icon size={22} className="text-muted mb-4" aria-hidden="true" />
+              <s.icon size={22} className="text-accent-ink mb-4" aria-hidden="true" />
               <h3 className="font-medium mb-2">{s.name}</h3>
               <p className="text-muted text-sm leading-relaxed">{s.desc}</p>
             </motion.div>

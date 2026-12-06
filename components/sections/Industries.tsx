@@ -30,8 +30,8 @@ export function Industries() {
               onClick={() => setActive(key)}
               className={`px-5 py-2.5 rounded-pill text-sm font-medium whitespace-nowrap transition-colors duration-300 focus-visible-ring ${
                 active === key
-                  ? "bg-accent text-white border-none"
-                  : "text-muted border border-border"
+                  ? "bg-accent text-ink border border-accent"
+                  : "text-muted border border-border bg-bg-secondary hover:border-accent hover:text-text-primary"
               }`}
             >
               {key}
